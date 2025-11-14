@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Microburbs – Mini Dashboard</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Leaflet map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-sA+e2H1H1s0oVwzv2xk1bUQXGC3qjR6x2m2g6D8a+PE=" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-XQoYMqMTK8LvdlDXvXO0A6Q2jXv7ZQ2u5r3r3xv0X2k=" crossorigin=""></script>
+
+  <style>
+    body { font-family: system-ui, -apple-system, Arial; margin: 18px; }
+    .controls { display:flex; gap:8px; align-items:center; margin-bottom:12px; }
+    input[type="text"]{ padding:8px; width:220px; }
+    button{ padding:8px 12px; cursor:pointer; }
+    .cards { display:flex; gap:12px; margin-top:12px; flex-wrap:wrap; }
+    .card { padding:12px; border-radius:8px; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.08); min-width:160px; }
+    #charts { display:flex; gap:18px; margin-top:14px; flex-wrap:wrap; }
+    canvas { background:#fff; border-radius:8px; padding:8px; }
+    #map { height:360px; border-radius:8px; margin-top:14px; }
+    table { width:100%; border-collapse: collapse; margin-top:12px; }
+    th,td{ text-align:left; padding:6px; border-bottom:1px solid #eee; }
+    pre { background:#f7f7f7; padding:8px; border-radius:6px; max-height:180px; overflow:auto; }
+  </style>
+</head>
+<body>
+  <h2>Microburbs – Mini Dashboard</h2>
+  <div class="controls">
+    <label for="suburb">Suburb:</label>
+    <input id="suburb" type="text" placeholder="e.g. Belmont North" value="Belmont North" />
+    <button id="fetchBtn">Fetch & Analyse</button>
+  </div>
+
+  <div id="status">Status: idle</div>
+
+  <div class="cards" id="summaryCards"></div>
+
+  <h4>Top Listings (table)</h4>
+  <div id="tableWrap"></div>
+
+  <h4>Insight</h4>
+  <pre id="insightBox"></pre>
+
+  <script src="/static/main.js"></script>
+</body>
+</html>
